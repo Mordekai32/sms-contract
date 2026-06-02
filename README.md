@@ -1,57 +1,46 @@
-# Sample Hardhat 3 Beta Project (`node:test` and `viem`)
+<div align="center">
 
-This project showcases a Hardhat 3 Beta project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+<img src="https://img.shields.io/badge/Hardhat-3_Beta-F7DF1E?style=for-the-badge&logo=hardhat&logoColor=black" alt="Hardhat 3 Beta">
+<img src="https://img.shields.io/badge/Node.js-Test_Runner-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js Test">
+<img src="https://img.shields.io/badge/viem-Ethereum-1E4B6E?style=for-the-badge&logo=ethereum&logoColor=white" alt="viem">
+<img src="https://img.shields.io/badge/Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white" alt="Solidity">
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+# 🔥 Hardhat 3 Beta Project
 
-## Project Overview
+## Node.js Test Runner + viem Integration
 
-This example project includes:
+*A next-generation smart contract development experience*
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+</div>
 
-## Usage
+---
 
-### Running Tests
+## 📖 Overview
 
-To run all the tests in the project, execute the following command:
+Welcome to the **Hardhat 3 Beta** showcase project! This repository demonstrates the powerful synergy between Hardhat's latest features, the native Node.js test runner (`node:test`), and the modern Ethereum library `viem`.
 
-```shell
-npx hardhat test
-```
+### 🎯 What Makes This Special
 
-You can also selectively run the Solidity or `node:test` tests:
+| Feature | Benefit |
+|---------|---------|
+| **Native Node.js Testing** | No more Jest/Mocha setup headaches |
+| **viem Integration** | Type-safe, modern Ethereum interactions |
+| **Foundry-Compatible Tests** | Write Solidity tests once, run everywhere |
+| **OP Mainnet Simulation** | Test realistic scenarios locally |
 
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
-```
+---
 
-### Make a deployment to Sepolia
+## 🚀 Key Features
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+### ✅ Native Node.js Test Runner
 
-To run the deployment to a local chain:
+```typescript
+import { test, describe } from 'node:test';
+import assert from 'node:assert';
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+describe('Counter Contract', () => {
+  test('should increment counter', async () => {
+    const { result } = await counter.read.increment();
+    assert.equal(result, 1n);
+  });
+});
